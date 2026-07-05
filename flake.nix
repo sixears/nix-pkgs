@@ -35,13 +35,9 @@
             swap-summarize = import ./swap-summarize.nix { inherit pkgs; };
             swap-summary  = import ./swap-summary.nix
                                                { inherit pkgs swap-summarize; };
+            cpu-temp      = import ./cpu-temp.nix      { inherit pkgs; };
             cpu-temperature  = import ./cpu-temperature.nix
                                                { inherit pkgs cpu-temp; };
-            touchpad      = import ./touchpad.nix
-                                               { inherit pkgs bash-header; };
-            pidkill       = import ./pidkill.nix       { inherit pkgs; };
-            vlcp          = import ./vlcp.nix          { inherit pkgs; };
-            cpu-temp      = import ./cpu-temp.nix      { inherit pkgs; };
             flock-pid-run = import ./flock-pid-run.nix { inherit pkgs; };
 
             pa-mic-toggle      =
@@ -49,6 +45,10 @@
                 src = import ./pa-mic-toggle.nix { inherit pkgs bash-header; };
               in
                 pkgs.writers.writeBashBin "pa-mic-toggle" src;
+            touchpad      = import ./touchpad.nix
+                                               { inherit pkgs bash-header; };
+            pidkill       = import ./pidkill.nix       { inherit pkgs; };
+            vlcp          = import ./vlcp.nix          { inherit pkgs; };
 
             example      =
               let
@@ -85,14 +85,24 @@
                       ## bind D source-file ~/rc/tmux/dev
                       ## bind E resize-pane -t 0 -x 81
                       # set display-panes-time 4000
+
                       share=${pkgs.tmuxPlugins.tmux-powerline}/share
                       powerline=$share/tmux-plugins/powerline
                       run-shell $powerline/main.tmux
+                      # if ~/rc/tmux/tmux.conf exists, source that;
+                      # no worries if not
+                      source-file -q ~/rc/tmux/tmux.conf
                     '';};
               in  pkgs.writers.writeBashBin "tmux" ''
                     id=${pkgs.coreutils}/bin/id
-                    export XDG_CONFIG_HOME=$HOME/rc/tmux
+                    ## no!  this is inherited, meaning (e.g.,) vlc - and lots
+                    ## of other things - try to write config into ~/rc/tmux
+                    ## export XDG_CONFIG_HOME=$HOME/rc/tmux
                     export TMUX_TMPDIR=/run/user/$($id --user)
+                    # setting the path is necessary because some tmux scripts,
+                    # e.g., tmux-powerline/main.tmux, presume that tmux is in
+                    # the path (and we don't want them calling this one)
+                    PATH=${pkgs.tmux}/bin:$PATH
                     exec ${pkgs.tmux}/bin/tmux -f ${tmux-conf} "$@"
                   '';
             tmux-man = pkgs.tmux.man;

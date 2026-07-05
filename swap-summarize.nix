@@ -18,5 +18,6 @@ while (<>) {
   $used  += $cols[1];
 }
 
-printf "%d%% %3.1f GiB\n", (($total-$used)/$total*100), ($total/1024**3);
+printf "%d%% %3.1f/%dGiB\n",
+       ($used/$total*100), ($used/1024**3), ($total/1024**3);
 ''

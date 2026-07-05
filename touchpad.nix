@@ -4,7 +4,7 @@ set -u -o pipefail -o noclobber; shopt -s nullglob
 
 source ${bash-header}
 
-Cmd[xinput]=${pkgs.xorg.xinput}/bin/xinput
+Cmd[xinput]=${pkgs.xinput}/bin/xinput
 
 # ------------------------------------------------------------------------------
 
