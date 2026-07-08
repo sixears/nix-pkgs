@@ -4,14 +4,15 @@
   inputs = {
     # nixpkgs.url     = github:NixOS/nixpkgs/d9d87c51; # nixos-24.11 2024-12-11
     # upgraded for tmux-poweline, which is not available in 2024-12-11
-    nixpkgs.url     = github:NixOS/nixpkgs/72841a4a; # nixos-24.11 2025-05-21
+    nixpkgs.url     = github:NixOS/nixpkgs/667d5cf1; # nixos-26.05 2026-06-26
+    # nixpkgs.url     = github:NixOS/nixpkgs/72841a4a; # nixos-24.11 2025-05-21
     flake-utils.url = github:numtide/flake-utils/c0e246b9;
     hpkgs1          = {
-      url    = github:sixears/hpkgs1/r0.0.41.0;
+      url    = github:sixears/hpkgs1/r0.0.58.0;
 #      inputs = { nixpkgs.follows = "nixpkgs"; };
     };
     bashHeader      = {
-      url    = github:sixears/bash-header/r0.0.4.0;
+      url    = github:sixears/bash-header/r0.0.8.0;
       inputs = { nixpkgs.follows = "nixpkgs"; };
     };
   };

@@ -1,3 +1,7 @@
+0.0.17.0 2026-07-08
+===================
+- upgrade nixpkgs to 26.05, hpkgs to 0.0.58.0, bashHeader to 0.0.8.0
+
 0.0.16.0 2026-07-05
 ===================
 - honestly, not sure
