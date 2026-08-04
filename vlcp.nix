@@ -2,11 +2,14 @@
 
 flock=${pkgs.util-linux}/bin/flock
 vlc=${pkgs.vlc}/bin/vlc
+xset=${pkgs.xset}/bin/xset
 
 uid="$(${pkgs.coreutils}/bin/id --user)"
 lockf=/run/user/$uid/vlc.pid
 
-exec $flock --shared --no-fork $lockf $vlc --fullscreen --play-and-exit "$@"
+trap "$xset s on" EXIT
+$xset s off
+$flock --shared --no-fork $lockf $vlc --fullscreen --play-and-exit "$@"
 ''
 
 # Local Variables:
