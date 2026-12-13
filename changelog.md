@@ -1,3 +1,7 @@
+0.0.19.0 2026-12-13
+===================
+- vlcp: add xset to path
+
 0.0.18.0 2026-08-04
 ===================
 - vlcp now turns off xset while it's running
