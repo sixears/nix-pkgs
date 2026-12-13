@@ -9,6 +9,7 @@ lockf=/run/user/$uid/vlc.pid
 
 trap "$xset s on" EXIT
 $xset s off
+PATH="''${pkgs.xset}/bin:$PATH"
 $flock --shared --no-fork $lockf $vlc --fullscreen --play-and-exit "$@"
 ''
 
